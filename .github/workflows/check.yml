@@ -1,0 +1,27 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the pinned DuckDB shared library for Linux x86-64
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' \
+            https://install.duckdb.org/v2.0.1/duckdb-shared-libs-linux-amd64.tar.gz -o duckdb.tar.gz
+          echo "e25502612fed533a243b61f23a2a574daad030e7e88906222a5f0ab30d06769e  duckdb.tar.gz" | sha256sum --check
+          mkdir -p duckdb
+          tar -xzf duckdb.tar.gz -C duckdb libduckdb.so duckdb.h
+          echo "DUCKDB_LIB_DIR=$RUNNER_TEMP/duckdb" >> "$GITHUB_ENV"
+          echo "DUCKDB_DOWNLOAD_LIB=0" >> "$GITHUB_ENV"
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-features --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo package --locked --list
+      - run: cargo run --locked --example demo
