@@ -1,10 +1,24 @@
-[![Fjell · Rust · DuckDB](docs/cover.jpg)](https://getfjell.com/)
+# fjell-lib-duckdb · Rust
 
-# Fjell DuckDB for Rust
+Capture a named snapshot in DuckDB. Verify a stored edition and calculate totals over selected integer fields.
 
-**What did the November report say before a correction arrived?** DuckArchive records a complete set of Items under a new edition name. A later correction can be captured separately. The previous answer stays reproducible, with its full keys and relationships available for inspection.
+[Source release 0.1.0](https://github.com/fjellgrunn/rust-lib-duckdb/tree/25626dd6c0647f65b3511b30447deadc88f29a8a) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.rs) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Repeat an aggregate query
+
+Capture one closed snapshot. Sum amounts for its entries by account and currency. Record a correction in another edition. Query the first edition again and check its total is unchanged. Use an operational store for individual record updates.
+
+**Public API** · `DuckArchive`, `Edition`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`. This crate needs a compatible native DuckDB library. Check the setup below before compiling.
+
+```toml
+fjell-lib-duckdb = { git = "https://github.com/fjellgrunn/rust-lib-duckdb", rev = "25626dd6c0647f65b3511b30447deadc88f29a8a" }
+```
+
+[API reference](https://getfjell.com/lib-duckdb.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-duckdb) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-lib-duckdb)
 
 ## Run the example
 

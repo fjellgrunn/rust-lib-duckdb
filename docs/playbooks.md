@@ -2,7 +2,7 @@
 
 ## Choose the boundary
 
-What did the November report say before a correction arrived? DuckArchive records a complete set of Items under a new edition name. A later correction can be captured separately. The previous answer stays reproducible, with its full keys and relationships available for inspection.
+Capture a named snapshot in DuckDB. Verify a stored edition and calculate totals over selected integer fields.
 
 Live edits, continuous replication, multi-process writes and untrusted uploads are outside this adapter. Use a transactional store for operational data and capture an authorized, consistent export for reporting.
 
